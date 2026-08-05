@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مصنعية الريش | ريش قطع CNC بدقة صناعية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A2A43;
+    --bg-grid: rgba(143,180,204,0.10);
+    --panel:#0F3A5C;
+    --panel-2:#123F63;
+    --panel-3:#0C3253;
+    --border: rgba(143,180,204,0.22);
+    --accent:#FFB627;
+    --accent-dim:#B98317;
+    --danger:#E4572E;
+    --text:#EAF2F8;
+    --muted:#8FB4CC;
+    --success:#4CAF83;
+    --radius:12px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background-color:var(--bg);
+    background-image:
+      linear-gradient(var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+    background-size:34px 34px;
+    color:var(--text);
+    font-family:'IBM Plex Sans Arabic', sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+    padding-bottom:40px;
+  }
+  h1,h2,h3,.brand{font-family:'Almarai', sans-serif;}
+  .mono, .price, .dim-text, .qty-val{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+  button{font-family:inherit; cursor:pointer;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky; top:0; z-index:40;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 5%;
+    background:rgba(10,42,67,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .brand{font-size:22px; font-weight:800; color:var(--text); display:flex; align-items:center; gap:10px;}
+  .brand small{display:block; font-family:'IBM Plex Sans Arabic'; font-weight:400; font-size:12px; color:var(--muted);}
+  .brand-mark{width:34px; height:34px; border:2px solid var(--accent); border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--accent); font-weight:800; font-size:13px;}
+  .cart-btn{
+    position:relative; display:flex; align-items:center; gap:8px;
+    background:var(--panel-2); border:1px solid var(--border); color:var(--text);
+    padding:10px 16px; border-radius:8px; font-size:14px; font-weight:600;
+  }
+  .cart-btn:hover{border-color:var(--accent);}
+  .cart-badge{
+    background:var(--accent); color:#1a1a1a; font-family:'IBM Plex Mono';
+    font-size:11px; font-weight:700; min-width:18px; height:18px; border-radius:9px;
+    display:flex; align-items:center; justify-content:center; padding:0 4px;
+  }
+  .cart-badge.hidden{display:none;}
+
+  /* ===== Hero ===== */
+  .hero{
+    display:flex; align-items:center; justify-content:space-between; gap:40px;
+    padding:70px 5% 60px; max-width:1200px; margin:0 auto; flex-wrap:wrap;
+  }
+  .hero-copy{flex:1 1 380px; min-width:280px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; color:var(--accent);
+    font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:1px; margin-bottom:16px;
+    border:1px solid var(--accent-dim); padding:5px 10px; border-radius:20px;
+  }
+  .eyebrow::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 6px var(--accent);}
+  .hero h1{font-size:clamp(28px,4.5vw,46px); line-height:1.25; margin-bottom:16px;}
+  .hero h1 span{color:var(--accent);}
+  .hero p{color:var(--muted); font-size:16px; max-width:480px; margin-bottom:28px;}
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn-primary, .btn-secondary{
+    padding:13px 26px; border-radius:8px; font-size:15px; font-weight:700; border:1px solid transparent;
+  }
+  .btn-primary{background:var(--accent); color:#1a1a1a;}
+  .btn-primary:hover{background:#ffc355;}
+  .btn-secondary{background:transparent; border-color:var(--border); color:var(--text);}
+  .btn-secondary:hover{border-color:var(--accent); color:var(--accent);}
+
+  .hero-diagram{
+    flex:0 0 300px; height:340px; background:var(--panel); border:1px solid var(--border);
+    border-radius:var(--radius); position:relative; overflow:hidden;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .hero-diagram::before{
+    content:'SPEC / DRAWING'; position:absolute; top:12px; right:14px;
+    font-family:'IBM Plex Mono'; font-size:10px; color:var(--muted); letter-spacing:1px;
+  }
+  .hero-diagram::after{
+    content:attr(data-idx); position:absolute; top:12px; left:14px;
+    font-family:'IBM Plex Mono'; font-size:10px; color:var(--accent);
+  }
+  .hero-icon-wrap{width:130px; height:170px; opacity:0; transform:translateY(6px); transition:opacity .5s ease, transform .5s ease;}
+  .hero-icon-wrap.show{opacity:1; transform:translateY(0);}
+  .hero-icon-wrap svg{width:100%; height:100%;}
+  .hero-label{margin-top:14px; text-align:center; font-family:'IBM Plex Mono'; font-size:13px; color:var(--muted);}
+  .hero-label b{color:var(--text); display:block; font-family:'Almarai'; font-size:15px; margin-bottom:2px;}
+
+  /* ===== Section titles ===== */
+  .section{max-width:1200px; margin:0 auto; padding:20px 5% 10px;}
+  .section-head{margin-bottom:26px;}
+  .section-head .eyebrow{margin-bottom:10px;}
+  .section-head h2{font-size:26px;}
+  .section-head p{color:var(--muted); font-size:14px; margin-top:6px;}
+
+  /* ===== Types grid ===== */
+  .types-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; padding-bottom:50px;}
+  .type-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px; text-align:right; display:flex; flex-direction:column; gap:10px;
+    transition:border-color .2s, transform .2s;
+  }
+  .type-card:hover{border-color:var(--accent); transform:translateY(-3px);}
+  .type-icon{width:56px; height:74px; align-self:flex-end;}
+  .type-icon svg{width:100%; height:100%;}
+  .type-card h3{font-size:16px;}
+  .type-card p{color:var(--muted); font-size:13px; flex:1;}
+  .type-card .row{display:flex; align-items:center; justify-content:space-between; margin-top:6px;}
+  .from-price{font-size:13px; color:var(--muted);}
+  .from-price b{color:var(--accent); font-size:15px;}
+  .type-card .btn-secondary{padding:8px 14px; font-size:13px;}
+
+  /* ===== Modal base ===== */
+  .overlay{
+    position:fixed; inset:0; background:rgba(5,18,30,0.72); backdrop-filter:blur(2px);
+    display:none; align-items:center; justify-content:center; z-index:60; padding:16px;
+  }
+  .overlay.open{display:flex;}
+  .modal{
+    background:var(--panel-3); border:1px solid var(--border); border-radius:var(--radius);
+    width:100%; max-height:88vh; overflow-y:auto; position:relative;
+  }
+  .modal-close{
+    position:absolute; top:14px; left:14px; width:30px; height:30px; border-radius:50%;
+    background:var(--panel-2); border:1px solid var(--border); color:var(--muted); font-size:16px;
+    display:flex; align-items:center; justify-content:center; z-index:2;
+  }
+  .modal-close:hover{color:var(--accent); border-color:var(--accent);}
+
+  /* ===== Detail modal ===== */
+  #detailModal .modal{max-width:640px;}
+  .detail-body{display:flex; gap:24px; padding:30px; flex-wrap:wrap;}
+  .detail-visual{
+    flex:0 0 190px; background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    padding:16px; display:flex; flex-direction:column; align-items:center; gap:12px;
+  }
+  .detail-visual svg{width:120px; height:150px;}
+  .dim-line{width:100%; text-align:center;}
+  .dim-line .dim-text{font-size:14px; color:var(--accent); border-top:1px dashed var(--border); padding-top:8px;}
+  .detail-info{flex:1 1 260px; min-width:230px;}
+  .detail-info h3{font-size:20px; margin-bottom:6px;}
+  .detail-info .desc{color:var(--muted); font-size:14px; margin-bottom:18px;}
+  .field-label{font-size:12px; color:var(--muted); letter-spacing:.5px; margin-bottom:8px; display:block;}
+  .size-chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;}
+  .chip{
+    padding:8px 14px; border-radius:7px; border:1px solid var(--border); background:var(--panel);
+    font-size:13px; font-family:'IBM Plex Mono'; color:var(--text);
+  }
+  .chip:hover:not(:disabled){border-color:var(--accent);}
+  .chip.active{background:var(--accent); color:#1a1a1a; border-color:var(--accent); font-weight:700;}
+  .chip:disabled{opacity:.35; text-decoration:line-through; cursor:not-allowed;}
+  .price-row{display:flex; align-items:baseline; gap:8px; margin-bottom:20px; min-height:30px;}
+  .price-row .price{font-size:24px; color:var(--accent); font-weight:700;}
+  .price-row .unit{font-size:13px; color:var(--muted);}
+  .qty-row{display:flex; align-items:center; gap:14px; margin-bottom:22px;}
+  .stepper{display:flex; align-items:center; border:1px solid var(--border); border-radius:8px; overflow:hidden;}
+  .stepper button{width:34px; height:34px; background:var(--panel); color:var(--text); border:none; font-size:16px;}
+  .stepper button:hover{background:var(--panel-2); color:var(--accent);}
+  .stepper .qty-val{width:38px; text-align:center; font-size:15px;}
+  #addToCartBtn{width:100%; padding:14px; font-size:15px;}
+  #addToCartBtn:disabled{opacity:.4; cursor:not-allowed;}
+
+  /* ===== Cart drawer ===== */
+  #cartOverlay{justify-content:flex-end; padding:0; background:rgba(5,18,30,0.6);}
+  #cartOverlay .modal{
+    max-width:400px; width:100%; height:100vh; max-height:100vh; border-radius:0;
+    display:flex; flex-direction:column; border-left:1px solid var(--border); border-top:none; border-bottom:none; border-right:none;
+  }
+  .cart-header{padding:20px 24px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;}
+  .cart-header h3{font-size:18px;}
+  .cart-items{flex:1; overflow-y:auto; padding:10px 20px;}
+  .cart-empty{text-align:center; color:var(--muted); padding:60px 20px; font-size:14px;}
+  .cart-item{display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--border);}
+  .cart-item-icon{width:38px; height:50px; flex-shrink:0; opacity:.85;}
+  .cart-item-icon svg{width:100%; height:100%;}
+  .cart-item-info{flex:1;}
+  .cart-item-info h4{font-size:14px; margin-bottom:2px;}
+  .cart-item-info .meta{font-size:12px; color:var(--muted); font-family:'IBM Plex Mono';}
+  .cart-item-actions{display:flex; align-items:center; justify-content:space-between; margin-top:8px;}
+  .cart-item-actions .stepper button{width:26px; height:26px; font-size:14px;}
+  .cart-item-actions .qty-val{width:26px; font-size:13px;}
+  .remove-btn{background:none; border:none; color:var(--danger); font-size:12px; text-decoration:underline;}
+  .subtotal{font-family:'IBM Plex Mono'; font-size:13px; color:var(--accent);}
+  .cart-footer{padding:20px 24px; border-top:1px solid var(--border);}
+  .total-row{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:16px;}
+  .total-row .label{color:var(--muted); font-size:14px;}
+  .total-row .value{font-size:22px; color:var(--accent); font-weight:700; font-family:'IBM Plex Mono';}
+  #checkoutBtn{width:100%; padding:14px;}
+  #checkoutBtn:disabled{opacity:.4; cursor:not-allowed;}
+
+  /* ===== Checkout modal ===== */
+  #checkoutModal .modal{max-width:480px;}
+  .checkout-body{padding:30px;}
+  .checkout-body h3{font-size:19px; margin-bottom:4px;}
+  .checkout-body>p{color:var(--muted); font-size:13px; margin-bottom:22px;}
+  .form-group{margin-bottom:14px;}
+  .form-group label{display:block; font-size:12px; color:var(--muted); margin-bottom:6px;}
+  .form-group input, .form-group textarea{
+    width:100%; background:var(--panel); border:1px solid var(--border); border-radius:7px;
+    padding:11px 12px; color:var(--text); font-family:inherit; font-size:14px;
+  }
+  .form-group input:focus, .form-group textarea:focus{border-color:var(--accent);}
+  .order-summary{
+    background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px;
+    font-family:'IBM Plex Mono'; font-size:12px; color:var(--muted); white-space:pre-wrap; margin-bottom:18px; max-height:140px; overflow-y:auto;
+  }
+  .whatsapp-btn{
+    width:100%; padding:14px; background:#25D366; color:#06210F; border:none; border-radius:8px;
+    font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .whatsapp-btn:hover{background:#2fe377;}
+
+  /* ===== Footer ===== */
+  footer{max-width:1200px; margin:60px auto 0; padding:36px 5%; border-top:1px solid var(--border);}
+  footer .foot-grid{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:20px;}
+  footer h4{font-size:14px; color:var(--muted); margin-bottom:10px; font-weight:600;}
+  footer .contact-line{font-size:13px; color:var(--text); margin-bottom:6px; font-family:'IBM Plex Mono';}
+  footer .note{font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:16px;}
+
+  /* ===== Toast ===== */
+  #toast{
+    position:fixed; bottom:26px; right:50%; transform:translateX(50%) translateY(20px);
+    background:var(--accent); color:#1a1a1a; font-weight:700; font-size:14px;
+    padding:12px 22px; border-radius:8px; opacity:0; pointer-events:none; transition:all .3s ease; z-index:90;
+  }
+  #toast.show{opacity:1; transform:translateX(50%) translateY(0);}
+
+  @media(max-width:640px){
+    .hero{padding:44px 6% 40px;}
+    .hero-diagram{flex-basis:100%; height:280px;}
+    #cartOverlay .modal{max-width:100%;}
+    .detail-body{padding:22px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-mark">CNC</span>
+    <span>مصنعية الريش<small>ريش قطع CNC بدقة صناعية</small></span>
+  </div>
+  <button class="cart-btn" onclick="openCart()">
+    🛒 السلة
+    <span class="cart-badge hidden" id="cartCount">0</span>
+  </button>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">DRAWING NO. CNC-001</span>
+    <h1>دقة القطع تبدأ من <span>أول تمريرة</span></h1>
+    <p>ريش قطع CNC أصلية لكل تفصيلة شغل: خشب، أكريليك، MDF، ألومنيوم. اختر النوع، اختر المقاس، واطلب مباشرة.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('typesSection').scrollIntoView()">استعرض الأنواع</button>
+      <button class="btn-secondary" onclick="openCart()">عرض السلة</button>
+    </div>
+  </div>
+  <div class="hero-diagram" id="heroDiagram" data-idx="01/05">
+    <div class="hero-icon-wrap" id="heroIconWrap"></div>
+    <div class="hero-label" id="heroLabel"></div>
+  </div>
+</section>
+
+<section class="section" id="typesSection">
+  <div class="section-head">
+    <span class="eyebrow">اختر النوع</span>
+    <h2>أنواع ريش القطع المتوفرة</h2>
+    <p>كل نوع بيفتحلك المقاسات المتاحة والسعر فور اختياره</p>
+  </div>
+  <div class="types-grid" id="typesGrid"></div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>تواصل معنا</h4>
+      <div class="contact-line" id="footPhone">هاتف / واتساب: —</div>
+      <div class="contact-line">البريد: info@example.com</div>
+    </div>
+    <div>
+      <h4>أوقات العمل</h4>
+      <div class="contact-line">السبت – الخميس: 9ص – 6م</div>
+    </div>
+    <div>
+      <h4>الطلب والتوصيل</h4>
+      <div class="contact-line">الطلب يُرسل مباشرة عبر واتساب</div>
+    </div>
+  </div>
+  <div class="note">جميع الأسعار والمقاسات قابلة للتعديل من صاحب المتجر. © مصنعية الريش.</div>
+</footer>
+
+<!-- Detail modal -->
+<div class="overlay" id="detailOverlay">
+  <div class="modal" id="detailModal">
+    <button class="modal-close" onclick="closeDetail()">✕</button>
+    <div class="detail-body">
+      <div class="detail-visual">
+        <div id="detailIcon"></div>
+        <div class="dim-line"><div class="dim-text" id="dimText">—</div></div>
+      </div>
+      <div class="detail-info">
+        <h3 id="detailName"></h3>
+        <p class="desc" id="detailDesc"></p>
+        <span class="field-label">المقاس</span>
+        <div class="size-chips" id="sizeChips"></div>
+        <div class="price-row">
+          <span class="price" id="detailPrice">—</span>
+          <span class="unit" id="detailUnit"></span>
+        </div>
+        <span class="field-label">الكمية</span>
+        <div class="qty-row">
+          <div class="stepper">
+            <button onclick="changeQty(-1)">−</button>
+            <span class="qty-val" id="qtyVal">1</span>
+            <button onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+        <button class="btn-primary" id="addToCartBtn" disabled onclick="addToCart()">أضف للسلة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<div class="overlay" id="cartOverlay">
+  <div class="modal">
+    <div class="cart-header">
+      <h3>سلة الطلب</h3>
+      <button class="modal-close" style="position:static" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="total-row">
+        <span class="label">الإجمالي</span>
+        <span class="value" id="cartTotal">0</span>
+      </div>
+      <button class="btn-primary" id="checkoutBtn" disabled onclick="openCheckout()">إتمام الطلب</button>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout modal -->
+<div class="overlay" id="checkoutOverlay">
+  <div class="modal" id="checkoutModal">
+    <button class="modal-close" onclick="closeCheckout()">✕</button>
+    <div class="checkout-body">
+      <h3>بيانات الطلب</h3>
+      <p>عبّي بياناتك وراح يتفتحلك واتساب لإرسال الطلب مباشرة</p>
+      <form id="checkoutForm" onsubmit="submitCheckout(event)">
+        <div class="form-group"><label>الاسم الكامل *</label><input type="text" id="custName" required></div>
+        <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="custPhone" required></div>
+        <div class="form-group"><label>المدينة</label><input type="text" id="custCity"></div>
+        <div class="form-group"><label>العنوان بالتفصيل</label><input type="text" id="custAddress"></div>
+        <div class="form-group"><label>ملاحظات</label><textarea id="custNotes" rows="2"></textarea></div>
+        <span class="field-label">ملخص الطلب</span>
+        <div class="order-summary" id="orderSummary"></div>
+        <button type="submit" class="whatsapp-btn">📩 إرسال الطلب عبر واتساب</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ============ إعدادات المتجر — عدّلها هون ============ */
+const CONFIG = {
+  storeName: 'مصنعية الريش',
+  whatsapp: '201000000000',   // TODO: حط رقم الواتساب الحقيقي (بالصيغة الدولية بدون + أو صفر)
+  currency: 'ج.م',
+  displayPhone: '+20 100 000 0000' // بيظهر بالفوتر فقط
+};
+document.getElementById('footPhone').textContent = 'هاتف / واتساب: ' + CONFIG.displayPhone;
+
+/* ============ بيانات المنتجات ============ */
+const TYPES = [
+  { id:'flat', name:'ريشة قطع مستقيم', desc:'لقطع مستقيم ونظيف في الخشب، الأكريليك، وMDF', icon:'flat',
+    sizes:[
+      {label:'1.5 مم', dim:'⌀ 1.5 مم', price:35, stock:1},
+      {label:'2 مم', dim:'⌀ 2 مم', price:38, stock:1},
+      {label:'3 مم', dim:'⌀ 3 مم', price:42, stock:1},
+      {label:'3.175 مم (1/8")', dim:'⌀ 3.175 مم', price:45, stock:1},
+      {label:'4 مم', dim:'⌀ 4 مم', price:48, stock:1},
+      {label:'6 مم', dim:'⌀ 6 مم', price:55, stock:0},
+      {label:'8 مم', dim:'⌀ 8 مم', price:65, stock:1},
+    ]},
+  { id:'vbit', name:'ريشة V للنقش والحفر', desc:'لأعمال النقش، الحفر، والحواف المشطوفة', icon:'vbit',
+    sizes:[
+      {label:'15°', dim:'زاوية 15°', price:40, stock:1},
+      {label:'20°', dim:'زاوية 20°', price:40, stock:1},
+      {label:'30°', dim:'زاوية 30°', price:42, stock:1},
+      {label:'45°', dim:'زاوية 45°', price:45, stock:1},
+      {label:'60°', dim:'زاوية 60°', price:48, stock:1},
+      {label:'90°', dim:'زاوية 90°', price:50, stock:0},
+    ]},
+  { id:'ball', name:'ريشة كروية (Ball Nose)', desc:'للنحت ثلاثي الأبعاد والأسطح المنحنية', icon:'ball',
+    sizes:[
+      {label:'1 مم', dim:'⌀ 1 مم', price:40, stock:1},
+      {label:'2 مم', dim:'⌀ 2 مم', price:44, stock:1},
+      {label:'3 مم', dim:'⌀ 3 مم', price:48, stock:1},
+      {label:'4 مم', dim:'⌀ 4 مم', price:52, stock:1},
+      {label:'6 مم', dim:'⌀ 6 مم', price:60, stock:1},
+      {label:'8 مم', dim:'⌀ 8 مم', price:70, stock:0},
+    ]},
+  { id:'spiral', name:'ريشة حلزونية (Up/Down Cut)', desc:'قطع نظيف بدون تشعير على الوجهين', icon:'spiral',
+    sizes:[
+      {label:'3.175 مم (1/8")', dim:'⌀ 3.175 مم', price:58, stock:1},
+      {label:'4 مم', dim:'⌀ 4 مم', price:62, stock:1},
+      {label:'6 مم', dim:'⌀ 6 مم', price:70, stock:1},
+      {label:'8 مم', dim:'⌀ 8 مم', price:82, stock:1},
+      {label:'10 مم', dim:'⌀ 10 مم', price:95, stock:0},
+    ]},
+  { id:'metal', name:'ريشة قطع معادن', desc:'لتفريز الألومنيوم والنحاس والمعادن الخفيفة', icon:'metal',
+    sizes:[
+      {label:'2 مم', dim:'⌀ 2 مم', price:70, stock:1},
+      {label:'3 مم', dim:'⌀ 3 مم', price:78, stock:1},
+      {label:'4 مم', dim:'⌀ 4 مم', price:88, stock:1},
+      {label:'6 مم', dim:'⌀ 6 مم', price:105, stock:0},
+    ]},
+];
+
+/* ============ أيقونات SVG لكل نوع ============ */
+function iconSVG(kind){
+  const shank = `<rect x="46" y="6" width="28" height="26" rx="2" stroke="#8FB4CC" stroke-width="2" fill="none"/>
+                 <line x1="46" y1="32" x2="46" y2="40" stroke="#8FB4CC" stroke-width="2"/>
+                 <line x1="74" y1="32" x2="74" y2="40" stroke="#8FB4CC" stroke-width="2"/>`;
+  let body = '';
+  const S = '#FFB627';
+  if(kind==='flat'){
+    body = `<rect x="36" y="40" width="48" height="96" rx="6" stroke="${S}" stroke-width="2.5" fill="none"/>
+      <line x1="50" y1="46" x2="50" y2="130" stroke="${S}" stroke-width="1.4" opacity=".6"/>
+      <line x1="60" y1="46" x2="60" y2="130" stroke="${S}" stroke-width="1.4" opacity=".6"/>
+      <line x1="70" y1="46" x2="70" y2="130" stroke="${S}" stroke-width="1.4" opacity=".6"/>
+      <line x1="40" y1="136" x2="80" y2="136" stroke="${S}" stroke-width="2.5"/>`;
+  } else if(kind==='vbit'){
+    body = `<rect x="40" y="40" width="40" height="46" rx="4" stroke="${S}" stroke-width="2.5" fill="none"/>
+      <path d="M40 86 L80 86 L60 140 Z" stroke="${S}" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+      <line x1="60" y1="46" x2="60" y2="132" stroke="${S}" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>`;
+  } else if(kind==='ball'){
+    body = `<rect x="38" y="40" width="44" height="70" rx="5" stroke="${S}" stroke-width="2.5" fill="none"/>
+      <path d="M38 110 A22 22 0 0 0 82 110" stroke="${S}" stroke-width="2.5" fill="none"/>
+      <line x1="60" y1="46" x2="60" y2="110" stroke="${S}" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>`;
+  } else if(kind==='spiral'){
+    body = `<rect x="36" y="40" width="48" height="96" rx="6" stroke="${S}" stroke-width="2.5" fill="none"/>
+      <path d="M36 52 L84 70 M36 76 L84 94 M36 100 L84 118" stroke="${S}" stroke-width="1.6" opacity=".75" fill="none"/>
+      <line x1="40" y1="136" x2="80" y2="136" stroke="${S}" stroke-width="2.5"/>`;
+  } else if(kind==='metal'){
+    body = `<rect x="32" y="40" width="56" height="62" rx="4" stroke="${S}" stroke-width="2.5" fill="none"/>
+      <path d="M32 102 l8 10 l8 -10 l8 10 l8 -10 l8 10 l8 -10 l8 10" stroke="${S}" stroke-width="2" fill="none" stroke-linejoin="round"/>`;
+  }
+  return `<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">${shank}${body}</svg>`;
+}
+
+/* ============ حالة السلة ============ */
+let cart = [];
+try{ cart = JSON.parse(localStorage.getItem('cnc_cart')||'[]'); }catch(e){ cart = []; }
+let activeType=null, activeSizeIdx=null, activeQty=1;
+
+function fmt(n){ return n + ' ' + CONFIG.currency; }
+
+/* ============ عرض الأنواع ============ */
+function renderTypes(){
+  const grid = document.getElementById('typesGrid');
+  grid.innerHTML = TYPES.map(t=>{
+    const minPrice = Math.min(...t.sizes.map(s=>s.price));
+    return `<div class="type-card">
+      <div class="type-icon">${iconSVG(t.icon)}</div>
+      <h3>${t.name}</h3>
+      <p>${t.desc}</p>
+      <div class="row">
+        <span class="from-price">يبدأ من <b>${fmt(minPrice)}</b></span>
+        <button class="btn-secondary" onclick="openDetail('${t.id}')">اختر المقاس</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+renderTypes();
+
+/* ============ نافذة تفاصيل النوع ============ */
+function openDetail(typeId){
+  activeType = TYPES.find(t=>t.id===typeId);
+  activeSizeIdx = null; activeQty = 1;
+  document.getElementById('detailName').textContent = activeType.name;
+  document.getElementById('detailDesc').textContent = activeType.desc;
+  document.getElementById('detailIcon').innerHTML = iconSVG(activeType.icon);
+  document.getElementById('dimText').textContent = 'اختر مقاس لعرض الأبعاد';
+  document.getElementById('detailPrice').textContent = '—';
+  document.getElementById('detailUnit').textContent = '';
+  document.getElementById('qtyVal').textContent = '1';
+  document.getElementById('addToCartBtn').disabled = true;
+  document.getElementById('sizeChips').innerHTML = activeType.sizes.map((s,i)=>
+    `<button class="chip" ${s.stock?'':'disabled'} onclick="selectSize(${i})">${s.label}${s.stock?'':' (غير متوفر)'}</button>`
+  ).join('');
+  document.getElementById('detailOverlay').classList.add('open');
+}
+function closeDetail(){ document.getElementById('detailOverlay').classList.remove('open'); }
+
+function selectSize(i){
+  activeSizeIdx = i;
+  const s = activeType.sizes[i];
+  document.querySelectorAll('#sizeChips .chip').forEach((c,idx)=>c.classList.toggle('active', idx===i));
+  document.getElementById('dimText').textContent = s.dim;
+  document.getElementById('detailPrice').textContent = fmt(s.price);
+  document.getElementById('detailUnit').textContent = '/ للقطعة';
+  document.getElementById('addToCartBtn').disabled = false;
+}
+
+function changeQty(delta){
+  activeQty = Math.max(1, activeQty + delta);
+  document.getElementById('qtyVal').textContent = activeQty;
+}
+
+function addToCart(){
+  if(activeSizeIdx===null) return;
+  const s = activeType.sizes[activeSizeIdx];
+  const existing = cart.find(c=>c.typeId===activeType.id && c.sizeLabel===s.label);
+  if(existing){ existing.qty += activeQty; }
+  else{
+    cart.push({ typeId:activeType.id, typeName:activeType.name, icon:activeType.icon,
+      sizeLabel:s.label, dim:s.dim, price:s.price, qty:activeQty });
+  }
+  saveCart();
+  closeDetail();
+  showToast('تمت الإضافة للسلة ✓');
+}
+
+/* ============ السلة ============ */
+function saveCart(){
+  localStorage.setItem('cnc_cart', JSON.stringify(cart));
+  updateCartBadge();
+  renderCartDrawer();
+}
+function updateCartBadge(){
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  const badge = document.getElementById('cartCount');
+  badge.textContent = count;
+  badge.classList.toggle('hidden', count===0);
+}
+function renderCartDrawer(){
+  const wrap = document.getElementById('cartItems');
+  if(cart.length===0){
+    wrap.innerHTML = `<div class="cart-empty">السلة فاضية لسا.<br>ابدأ باختيار نوع الريشة والمقاس.</div>`;
+  } else {
+    wrap.innerHTML = cart.map((item,i)=>`
+      <div class="cart-item">
+        <div class="cart-item-icon">${iconSVG(item.icon)}</div>
+        <div class="cart-item-info">
+          <h4>${item.typeName}</h4>
+          <div class="meta">${item.sizeLabel} · ${fmt(item.price)}</div>
+          <div class="cart-item-actions">
+            <div class="stepper">
+              <button onclick="cartChangeQty(${i},-1)">−</button>
+              <span class="qty-val">${item.qty}</span>
+              <button onclick="cartChangeQty(${i},1)">+</button>
+            </div>
+            <span class="subtotal">${fmt(item.price*item.qty)}</span>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart(${i})">إزالة</button>
+        </div>
+      </div>`).join('');
+  }
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cartTotal').textContent = fmt(total);
+  document.getElementById('checkoutBtn').disabled = cart.length===0;
+}
+function cartChangeQty(i,delta){
+  cart[i].qty += delta;
+  if(cart[i].qty<1) cart.splice(i,1);
+  saveCart();
+}
+function removeFromCart(i){ cart.splice(i,1); saveCart(); }
+function openCart(){ renderCartDrawer(); document.getElementById('cartOverlay').classList.add('open'); }
+function closeCart(){ document.getElementById('cartOverlay').classList.remove('open'); }
+
+/* ============ الدفع / واتساب ============ */
+function buildOrderSummary(){
+  const lines = cart.map(i=>`• ${i.typeName} — ${i.sizeLabel} × ${i.qty} = ${fmt(i.price*i.qty)}`).join('\n');
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  return { lines, total };
+}
+function openCheckout(){
+  if(cart.length===0) return;
+  const { lines, total } = buildOrderSummary();
+  document.getElementById('orderSummary').textContent = lines + '\n\nالإجمالي: ' + fmt(total);
+  document.getElementById('checkoutOverlay').classList.add('open');
+}
+function closeCheckout(){ document.getElementById('checkoutOverlay').classList.remove('open'); }
+
+function submitCheckout(e){
+  e.preventDefault();
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const city = document.getElementById('custCity').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+  const notes = document.getElementById('custNotes').value.trim();
+  if(!name || !phone){ showToast('عبّي الاسم ورقم الهاتف'); return; }
+
+  const { lines, total } = buildOrderSummary();
+  const msg = `طلب جديد من موقع ${CONFIG.storeName}\n\n` +
+    `الاسم: ${name}\nالهاتف: ${phone}\n` +
+    (city?`المدينة: ${city}\n`:'') +
+    (address?`العنوان: ${address}\n`:'') +
+    `\nتفاصيل الطلب:\n${lines}\n\nالإجمالي: ${fmt(total)}` +
+    (notes?`\n\nملاحظات: ${notes}`:'');
+
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+
+  cart = [];
+  saveCart();
+  closeCheckout();
+  closeCart();
+  document.getElementById('checkoutForm').reset();
+  showToast('تم تجهيز الطلب لإرساله عبر واتساب ✓');
+}
+
+/* ============ توست ============ */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ============ إغلاق بالنقر خارج المودال أو Esc ============ */
+document.querySelectorAll('.overlay').forEach(ov=>{
+  ov.addEventListener('click', e=>{ if(e.target===ov) ov.classList.remove('open'); });
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') document.querySelectorAll('.overlay.open').forEach(o=>o.classList.remove('open'));
+});
+
+/* ============ رسم الهيرو المتحرك ============ */
+let heroIdx = 0;
+function renderHero(){
+  const t = TYPES[heroIdx];
+  const wrap = document.getElementById('heroIconWrap');
+  wrap.classList.remove('show');
+  setTimeout(()=>{
+    wrap.innerHTML = iconSVG(t.icon);
+    document.getElementById('heroLabel').innerHTML = `<b>${t.name}</b>${t.sizes.length} مقاسات متاحة`;
+    document.getElementById('heroDiagram').setAttribute('data-idx', String(heroIdx+1).padStart(2,'0')+'/0'+TYPES.length);
+    wrap.classList.add('show');
+  }, 250);
+  heroIdx = (heroIdx+1) % TYPES.length;
+}
+renderHero();
+setInterval(renderHero, 3600);
+
+/* ============ التشغيل الأولي ============ */
+updateCartBadge();
+renderCartDrawer();
+</script>
+</body>
+</html>
